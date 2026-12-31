@@ -1,11 +1,8 @@
-# British Airways Data Science Job Simulation
+# Airline Lounge and Booking Analysis
 
-My work for the British Airways Data Science job simulation on Forage. It has two tasks:
+British Airways wants to plan lounge space at Heathrow Terminal 3 and understand which customers complete a booking. This project estimates how many passengers can use each lounge and builds a model to predict bookings.
 
-1. Estimate how many passengers can use each lounge at Heathrow Terminal 3.
-2. Predict which customers will complete a booking.
-
-This was a virtual job simulation. I did not work for British Airways.
+This was done as part of the British Airways Data Science Job Simulation on Forage. This is not work done for British Airways.
 
 ## Task 1: Lounge eligibility
 
@@ -49,11 +46,22 @@ The country where the booking was made matters most, followed by the route. This
 | `notebooks/03_random_forest_tests.ipynb` | First tests with Random Forest |
 | `notebooks/04_booking_model.ipynb` | Model comparison and final model |
 | `outputs/` | Lounge lookup table in CSV and Excel |
-| `data/` | Datasets for both tasks |
 
 ## How to run
 
-The notebooks were run with Python 3.12.
+The data comes from the British Airways Data Science simulation on [Forage](https://www.theforage.com). These files are in the `data` folder:
 
-1. Install the packages: `pip install -r requirements.txt`
-2. Run the notebooks in order from the `notebooks` folder.
+| File | What it is |
+|---|---|
+| `ba_summer_schedule.xlsx` | Flight schedule for Task 1 |
+| `customer_booking.csv` | Customer booking data for Task 2 |
+| `cleaned_customer_booking.csv` | Booking data with my new features, created by notebook 02 |
+| `predicted_booking_customers.csv` | Test customers predicted to book, created by notebook 04 |
+
+Install the packages (I used Python 3.12) and run the notebooks in order from the `notebooks` folder:
+
+```bash
+pip install -r requirements.txt
+cd notebooks
+jupyter notebook
+```
