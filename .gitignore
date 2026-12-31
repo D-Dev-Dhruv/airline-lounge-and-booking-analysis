@@ -1,0 +1,7 @@
+# System and notebook files
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+
+# Forage files and old versions, kept on my computer only
+local_only/
