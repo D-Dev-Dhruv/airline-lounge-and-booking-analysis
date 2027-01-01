@@ -20,7 +20,30 @@ Terminal 3 has no Concorde Room today, so Tier 1 only shows possible demand. The
 
 The data has 50,000 rows, and only 15% are completed bookings. I added features such as weekend flight, time of day and number of extras, then compared Random Forest and XGBoost with 5-fold cross-validation.
 
-The final model is XGBoost with extra weight on completed bookings. Results on 5,000 test rows:
+### Handling the imbalance
+
+Because so few bookings are completed, a model can look accurate while missing most of them. I tested two ways to deal with this:
+
+- **SMOTE** creates artificial examples of completed bookings to balance the training data.
+- **Class weights** make the model treat each completed booking as more important.
+
+Average results from 5-fold cross-validation on the training data:
+
+| Model | Precision | Recall | F1 | ROC AUC |
+|---|---|---|---|---|
+| Random Forest | 0.529 | 0.098 | 0.165 | 0.760 |
+| XGBoost | 0.470 | 0.125 | 0.197 | 0.777 |
+| XGBoost + SMOTE | 0.465 | 0.132 | 0.206 | 0.776 |
+| XGBoost + class weights | 0.314 | 0.651 | 0.424 | 0.773 |
+| **XGBoost + class weights, smaller trees (final)** | 0.297 | 0.750 | 0.426 | 0.784 |
+
+- Random Forest was right more often when it predicted a booking, but it found only about 10% of completed bookings.
+- SMOTE made almost no difference to XGBoost. It helped Random Forest a little in an earlier test (notebook 03), where recall went from 13% to 21%.
+- Class weights worked much better. With smaller trees, the model found 75% of completed bookings and had the best F1 and ROC AUC, so I chose it.
+
+### Final model results
+
+Results on 5,000 test rows that were not used for training:
 
 | Measure | Plain XGBoost | Final model |
 |---|---|---|
