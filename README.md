@@ -22,24 +22,23 @@ The data has 50,000 rows, and only 15% are completed bookings. I added features 
 
 ### Handling the imbalance
 
-Because so few bookings are completed, a model can look accurate while missing most of them. I tested two ways to deal with this:
+Most customers in the data did not book, so a model can have high accuracy and still miss most bookings. I tried two ways to fix this. SMOTE adds artificial examples of completed bookings to the training data. Class weights make mistakes on completed bookings count more during training.
 
-- **SMOTE** creates artificial examples of completed bookings to balance the training data.
-- **Class weights** make the model treat each completed booking as more important.
-
-Average results from 5-fold cross-validation on the training data:
+Average scores from 5-fold cross-validation on the training data:
 
 | Model | Precision | Recall | F1 | ROC AUC |
 |---|---|---|---|---|
 | Random Forest | 0.529 | 0.098 | 0.165 | 0.760 |
+| Random Forest + SMOTE | 0.480 | 0.112 | 0.181 | 0.739 |
+| Random Forest + class weights | 0.566 | 0.097 | 0.165 | 0.763 |
 | XGBoost | 0.470 | 0.125 | 0.197 | 0.777 |
 | XGBoost + SMOTE | 0.465 | 0.132 | 0.206 | 0.776 |
 | XGBoost + class weights | 0.314 | 0.651 | 0.424 | 0.773 |
 | **XGBoost + class weights, smaller trees (final)** | 0.297 | 0.750 | 0.426 | 0.784 |
 
-- Random Forest was right more often when it predicted a booking, but it found only about 10% of completed bookings.
-- SMOTE made almost no difference to XGBoost. It helped Random Forest a little in an earlier test (notebook 03), where recall went from 13% to 21%.
-- Class weights worked much better. With smaller trees, the model found 75% of completed bookings and had the best F1 and ROC AUC, so I chose it.
+- Random Forest found only 10 to 11% of completed bookings, even with SMOTE or class weights.
+- SMOTE did not help XGBoost much either.
+- Class weights helped XGBoost a lot. With smaller trees it found 75% of completed bookings and had the best F1 and ROC AUC, so I used it as the final model.
 
 ### Final model results
 
